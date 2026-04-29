@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contato — L2techs</title>
+<meta name="description" content="Entre em contato com a L2techs — investidores, parceiros, clientes e talentos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0E1B2E;
+  --ink2:#1E3048;
+  --ink3:#4A6080;
+  --ink4:#8A9FBB;
+  --surf:#FFFFFF;
+  --surf2:#F0F4F9;
+  --line:#D0DAE8;
+  --blue3:#2E6FCA;
+  --teal:#00A8D4;
+  --green:#059669;
+  --red:#DC2626;
+  --sans:'Sora',system-ui,sans-serif;
+  --mono:'DM Mono',monospace;
+  --w:1100px;
+  --r:12px;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);font-size:15px;line-height:1.6;background:var(--surf);-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+a{text-decoration:none;color:inherit}
+
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── NAV ─────────────────────────────────────────────── */
+nav{
+  position:sticky;top:0;z-index:200;
+  background:rgba(14,27,46,.96);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,255,255,.07);
+  height:58px;
+}
+.nav-in{
+  display:flex;align-items:center;
+  max-width:var(--w);margin:0 auto;padding:0 24px;height:100%;gap:24px;
+}
+.nav-logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.nav-logo-mark{
+  width:38px;height:38px;border-radius:9px;
+  background:#fff;
+  border:2px solid #0D1B3E;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;overflow:hidden;
+}
+.nav-logo-mark svg{width:26px;height:26px}
+.nav-logo-text{font-size:16px;font-weight:800;color:#fff;letter-spacing:-.03em}
+.nav-back{
+  display:flex;align-items:center;gap:7px;margin-left:auto;
+  padding:7px 16px;border-radius:8px;
+  border:1px solid rgba(255,255,255,.12);
+  font-size:12px;font-weight:600;color:rgba(255,255,255,.55);
+  transition:all .15s;
+}
+.nav-back:hover{border-color:rgba(255,255,255,.28);color:#fff}
+.nav-back svg{flex-shrink:0}
+
+/* ── PAGE LAYOUT ──────────────────────────────────────── */
+.page{
+  flex:1;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  max-width:var(--w);
+  margin:0 auto;
+  width:100%;
+  padding:64px 24px 80px;
+  gap:64px;
+  align-items:start;
+}
+
+/* ── LEFT PANEL ───────────────────────────────────────── */
+.left-panel{animation:fadeUp .6s ease both}
+.lp-kicker{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:10px;font-weight:700;color:var(--blue3);
+  text-transform:uppercase;letter-spacing:.13em;margin-bottom:14px;
+}
+.lp-kicker-dot{width:4px;height:4px;border-radius:50%;background:var(--blue3)}
+.lp-title{
+  font-size:clamp(26px,3.5vw,40px);font-weight:800;
+  color:var(--ink);letter-spacing:-.035em;
+  line-height:1.1;margin-bottom:16px;
+}
+.lp-title em{font-style:normal;color:var(--blue3)}
+.lp-desc{font-size:15px;color:var(--ink3);line-height:1.75;margin-bottom:36px;max-width:440px}
+
+.contact-info{display:flex;flex-direction:column;gap:12px;margin-bottom:36px}
+.ci-item{
+  display:flex;align-items:center;gap:14px;
+  padding:14px 18px;border-radius:10px;
+  border:1px solid var(--line);background:var(--surf2);
+}
+.ci-icon{
+  width:36px;height:36px;border-radius:8px;
+  background:var(--surf);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;color:var(--blue3);
+}
+.ci-label{font-size:10px;font-weight:700;color:var(--ink4);text-transform:uppercase;letter-spacing:.08em;margin-bottom:1px}
+.ci-value{font-size:13px;font-weight:600;color:var(--ink)}
+.ci-value a{color:var(--ink);transition:color .15s}
+.ci-value a:hover{color:var(--blue3)}
+
+.topics{display:flex;flex-wrap:wrap;gap:7px}
+.topic{
+  padding:6px 14px;border-radius:6px;
+  border:1px solid var(--line);background:var(--surf2);
+  font-size:11px;font-weight:600;color:var(--ink3);
+  cursor:pointer;transition:all .15s;
+}
+.topic:hover,.topic.active{
+  border-color:var(--blue3);background:rgba(46,111,202,.06);color:var(--blue3);
+}
+.topics-label{font-size:11px;font-weight:700;color:var(--ink4);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+
+/* ── FORM PANEL ───────────────────────────────────────── */
+.form-panel{animation:fadeUp .6s .1s ease both;opacity:0;animation-fill-mode:both}
+.form-card{
+  background:var(--surf);border:1px solid var(--line);
+  border-radius:16px;padding:36px;
+  box-shadow:0 8px 40px rgba(14,27,46,.07);
+}
+.form-title{font-size:18px;font-weight:800;color:var(--ink);letter-spacing:-.025em;margin-bottom:4px}
+.form-subtitle{font-size:13px;color:var(--ink4);margin-bottom:28px}
+
+.field{margin-bottom:18px}
+.field label{
+  display:block;font-size:11px;font-weight:700;
+  color:var(--ink3);text-transform:uppercase;letter-spacing:.08em;
+  margin-bottom:7px;
+}
+.field label span{color:var(--red);margin-left:2px}
+.field input,
+.field textarea,
+.field select{
+  width:100%;
+  padding:12px 16px;
+  border:1px solid var(--line);border-radius:9px;
+  font-family:var(--sans);font-size:14px;color:var(--ink);
+  background:var(--surf);
+  outline:none;
+  transition:border-color .15s,box-shadow .15s;
+  resize:none;
+  appearance:none;
+}
+.field input:focus,
+.field textarea:focus,
+.field select:focus{
+  border-color:var(--blue3);
+  box-shadow:0 0 0 3px rgba(46,111,202,.1);
+}
+.field input::placeholder,
+.field textarea::placeholder{color:var(--ink4)}
+.field textarea{min-height:130px;line-height:1.6}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+/* Subject select */
+.field select{
+  cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238A9FBB' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 14px center;
+  padding-right:36px;
+}
+
+/* Character counter */
+.field-footer{display:flex;justify-content:flex-end;margin-top:5px}
+.char-count{font-size:10px;color:var(--ink4);font-family:var(--mono)}
+.char-count.warn{color:#F59E0B}
+.char-count.over{color:var(--red)}
+
+/* Submit button */
+.btn-submit{
+  width:100%;padding:14px;border-radius:10px;
+  background:var(--blue3);color:#fff;
+  font-size:14px;font-weight:700;
+  border:none;cursor:pointer;font-family:var(--sans);
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  transition:all .2s;margin-top:4px;
+}
+.btn-submit:hover:not(:disabled){background:#2560b8;transform:translateY(-1px);box-shadow:0 6px 20px rgba(46,111,202,.3)}
+.btn-submit:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.spinner{
+  width:16px;height:16px;border:2px solid rgba(255,255,255,.3);
+  border-top-color:#fff;border-radius:50%;
+  animation:spin .7s linear infinite;display:none;
+}
+
+/* ── SUCCESS STATE ────────────────────────────────────── */
+.success-overlay{
+  display:none;
+  flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:48px 24px;
+}
+.success-icon{
+  width:64px;height:64px;border-radius:50%;
+  background:rgba(5,150,105,.1);border:2px solid rgba(5,150,105,.25);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 20px;
+  color:var(--green);
+}
+.success-title{font-size:20px;font-weight:800;color:var(--ink);letter-spacing:-.025em;margin-bottom:8px}
+.success-desc{font-size:14px;color:var(--ink3);line-height:1.65;margin-bottom:24px;max-width:340px}
+.btn-back-form{
+  padding:10px 24px;border-radius:8px;
+  border:1px solid var(--line);background:var(--surf2);
+  font-size:13px;font-weight:600;color:var(--ink3);
+  cursor:pointer;font-family:var(--sans);transition:all .15s;
+}
+.btn-back-form:hover{border-color:var(--blue3);color:var(--blue3)}
+
+/* ── FOOTER ──────────────────────────────────────────── */
+footer{
+  background:var(--surf2);border-top:1px solid var(--line);
+  padding:20px 24px;
+}
+.ft-bot{
+  max-width:var(--w);margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:11px;color:var(--ink4);flex-wrap:wrap;gap:8px;
+}
+.ft-bot-links{display:flex;gap:16px}
+.ft-bot-links a{color:var(--ink4);transition:color .15s}
+.ft-bot-links a:hover{color:var(--blue3)}
+
+/* ── RESPONSIVE ───────────────────────────────────────── */
+@media(max-width:860px){
+  .page{grid-template-columns:1fr;padding:40px 20px 60px;gap:40px}
+  .lp-desc{max-width:100%}
+  .field-row{grid-template-columns:1fr}
+  .form-card{padding:24px 20px}
+}
+@media(max-width:480px){
+  .lp-title{font-size:26px}
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ─────────────────────────────────────────────── -->
+<nav>
+  <div class="nav-in">
+    <a class="nav-logo" href="index.html">
+      <div class="nav-logo-mark">
+        <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <text x="2" y="20" font-family="Sora,system-ui,sans-serif" font-weight="800" font-size="18" fill="#0D1B3E">L</text>
+          <text x="15" y="11" font-family="Sora,system-ui,sans-serif" font-weight="700" font-size="8" fill="#0D1B3E">2</text>
+        </svg>
+      </div>
+      <span class="nav-logo-text">L2techs</span>
+    </a>
+    <a class="nav-back" href="index.html">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      Voltar ao site
+    </a>
+  </div>
+</nav>
+
+<!-- ── MAIN ───────────────────────────────────────────── -->
+<main class="page">
+
+  <!-- LEFT -->
+  <div class="left-panel">
+    <div class="lp-kicker"><span class="lp-kicker-dot"></span>Fale conosco</div>
+    <h1 class="lp-title">Vamos <em>construir</em><br>algo juntos?</h1>
+    <p class="lp-desc">
+      Seja você um investidor, parceiro estratégico, potencial cliente ou talento que quer fazer parte da L2techs — queremos ouvir você. Preencha o formulário e responderemos em até 48 horas.
+    </p>
+
+    <div class="contact-info">
+      <div class="ci-item">
+        <div class="ci-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        </div>
+        <div>
+          <div class="ci-label">E-mail</div>
+          <div class="ci-value"><a href="mailto:l2techs.ia@gmail.com">l2techs.ia@gmail.com</a></div>
+        </div>
+      </div>
+      <div class="ci-item">
+        <div class="ci-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </div>
+        <div>
+          <div class="ci-label">LinkedIn</div>
+          <div class="ci-value"><a href="https://www.linkedin.com/company/l2techs/" target="_blank" rel="noopener">linkedin.com/company/l2techs</a></div>
+        </div>
+      </div>
+      <div class="ci-item">
+        <div class="ci-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20M2 12h20"/></svg>
+        </div>
+        <div>
+          <div class="ci-label">Localização</div>
+          <div class="ci-value">Brasil · Portugal · Delaware C-Corp</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topics-label">Qual é o seu interesse?</div>
+    <div class="topics">
+      <span class="topic" onclick="setTopic(this,'Investimento')">💼 Investimento</span>
+      <span class="topic" onclick="setTopic(this,'Parceria')">🤝 Parceria</span>
+      <span class="topic" onclick="setTopic(this,'iPYSY')">🧠 iPYSY</span>
+      <span class="topic" onclick="setTopic(this,'SafeSignal')">🛡️ SafeSignal</span>
+      <span class="topic" onclick="setTopic(this,'DATAPULSE')">📡 DATAPULSE</span>
+      <span class="topic" onclick="setTopic(this,'ENGINAIRY')">⚙️ ENGINAIRY</span>
+      <span class="topic" onclick="setTopic(this,'Trabalhar na L2techs')">🚀 Trabalhar aqui</span>
+      <span class="topic" onclick="setTopic(this,'Outro assunto')">💬 Outro</span>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div class="form-panel">
+    <div class="form-card">
+
+      <!-- Form itself -->
+      <div id="formContent">
+        <div class="form-title">Envie uma mensagem</div>
+        <p class="form-subtitle">Todos os campos marcados com * são obrigatórios.</p>
+
+        <form id="contactForm" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="name">Nome <span>*</span></label>
+              <input type="text" id="name" name="name" placeholder="Seu nome completo" required autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="email">E-mail <span>*</span></label>
+              <input type="email" id="email" name="email" placeholder="seu@email.com" required autocomplete="email">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="subject">Assunto <span>*</span></label>
+            <select id="subject" name="subject" required>
+              <option value="" disabled selected>Selecione um assunto...</option>
+              <option value="Investimento">💼 Investimento</option>
+              <option value="Parceria">🤝 Parceria estratégica</option>
+              <option value="iPYSY">🧠 Produto — iPYSY</option>
+              <option value="SafeSignal">🛡️ Produto — SafeSignal</option>
+              <option value="DATAPULSE">📡 Produto — DATAPULSE</option>
+              <option value="ENGINAIRY">⚙️ Produto — ENGINAIRY</option>
+              <option value="Trabalhar na L2techs">🚀 Trabalhar na L2techs</option>
+              <option value="Imprensa">📰 Imprensa / Mídia</option>
+              <option value="Outro">💬 Outro assunto</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="message">Mensagem <span>*</span></label>
+            <textarea id="message" name="message" placeholder="Conte-nos mais sobre o que você tem em mente..." required maxlength="1500" oninput="updateCount(this)"></textarea>
+            <div class="field-footer">
+              <span class="char-count" id="charCount">0 / 1500</span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit" id="submitBtn">
+            <span id="btnText">Enviar mensagem</span>
+            <div class="spinner" id="spinner"></div>
+            <svg id="btnIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          </button>
+        </form>
+      </div>
+
+      <!-- Success state -->
+      <div class="success-overlay" id="successOverlay">
+        <div class="success-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <div class="success-title">Mensagem enviada!</div>
+        <p class="success-desc" id="successMsg">
+          Obrigado por entrar em contato. Recebemos sua mensagem e responderemos em até 48 horas no e-mail informado.
+        </p>
+        <button class="btn-back-form" onclick="resetForm()">Enviar outra mensagem</button>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<!-- ── FOOTER ─────────────────────────────────────────── -->
+<footer>
+  <div class="ft-bot">
+    <span>© 2026 L2techs Inc. Todos os direitos reservados.</span>
+    <div class="ft-bot-links">
+      <a href="index.html">Voltar ao site</a>
+      <a href="https://www.linkedin.com/company/l2techs/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.l2techs.com">l2techs.com</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const DEST_EMAIL = 'l2techs.ia@gmail.com';
+
+// Sync topic chips with select
+function setTopic(el, value) {
+  document.querySelectorAll('.topic').forEach(t => t.classList.remove('active'))
+  el.classList.add('active')
+  const sel = document.getElementById('subject')
+  for (let opt of sel.options) {
+    if (opt.value === value) { sel.value = value; break }
+  }
+}
+
+// Character counter
+function updateCount(el) {
+  const n = el.value.length
+  const counter = document.getElementById('charCount')
+  counter.textContent = n + ' / 1500'
+  counter.className = 'char-count' + (n > 1400 ? ' warn' : '') + (n >= 1500 ? ' over' : '')
+}
+
+// Validate
+function validate(name, email, subject, message) {
+  if (!name.trim()) return 'Por favor, informe seu nome.'
+  if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return 'Por favor, informe um e-mail válido.'
+  if (!subject) return 'Por favor, selecione um assunto.'
+  if (message.trim().length < 10) return 'A mensagem deve ter pelo menos 10 caracteres.'
+  return null
+}
+
+// Form submit — opens default email client with pre-filled content
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault()
+
+  const name    = document.getElementById('name').value
+  const email   = document.getElementById('email').value
+  const subject = document.getElementById('subject').value
+  const message = document.getElementById('message').value
+
+  const err = validate(name, email, subject, message)
+  if (err) { showError(err); return }
+
+  // Show loading
+  const btn = document.getElementById('submitBtn')
+  const spinner = document.getElementById('spinner')
+  const btnText = document.getElementById('btnText')
+  const btnIcon = document.getElementById('btnIcon')
+  btn.disabled = true
+  spinner.style.display = 'block'
+  btnText.textContent = 'Abrindo cliente de e-mail...'
+  btnIcon.style.display = 'none'
+
+  // Build mailto
+  const subjectLine = encodeURIComponent('[L2techs] ' + subject + ' — ' + name)
+  const body = encodeURIComponent(
+    'Nome: ' + name + '\n' +
+    'E-mail de resposta: ' + email + '\n' +
+    'Assunto: ' + subject + '\n' +
+    '──────────────────────────\n\n' +
+    message + '\n\n' +
+    '──────────────────────────\n' +
+    'Enviado via l2techs.com'
+  )
+  const mailtoURL = 'mailto:' + DEST_EMAIL + '?subject=' + subjectLine + '&body=' + body
+
+  setTimeout(() => {
+    window.location.href = mailtoURL
+    // Show success after a short delay
+    setTimeout(() => showSuccess(name), 800)
+  }, 600)
+})
+
+function showSuccess(name) {
+  document.getElementById('formContent').style.display = 'none'
+  const overlay = document.getElementById('successOverlay')
+  overlay.style.display = 'flex'
+  document.getElementById('successMsg').textContent =
+    'Obrigado, ' + name.split(' ')[0] + '! Seu cliente de e-mail foi aberto com a mensagem pré-preenchida. Basta enviar — e responderemos em até 48 horas.'
+}
+
+function resetForm() {
+  document.getElementById('contactForm').reset()
+  document.getElementById('charCount').textContent = '0 / 1500'
+  document.querySelectorAll('.topic').forEach(t => t.classList.remove('active'))
+  document.getElementById('formContent').style.display = 'block'
+  document.getElementById('successOverlay').style.display = 'none'
+  const btn = document.getElementById('submitBtn')
+  btn.disabled = false
+  document.getElementById('spinner').style.display = 'none'
+  document.getElementById('btnText').textContent = 'Enviar mensagem'
+  document.getElementById('btnIcon').style.display = ''
+}
+
+function showError(msg) {
+  const existing = document.querySelector('.form-error')
+  if (existing) existing.remove()
+  const div = document.createElement('div')
+  div.className = 'form-error'
+  div.style.cssText = 'background:rgba(220,38,38,.07);border:1px solid rgba(220,38,38,.2);border-radius:8px;padding:10px 14px;font-size:13px;color:#DC2626;margin-bottom:16px;font-weight:500'
+  div.textContent = '⚠ ' + msg
+  document.getElementById('contactForm').prepend(div)
+  setTimeout(() => div.remove(), 4000)
+}
+
+// Sync select → topic chip
+document.getElementById('subject').addEventListener('change', function() {
+  document.querySelectorAll('.topic').forEach(t => {
+    t.classList.toggle('active', t.textContent.includes(this.value))
+  })
+})
+</script>
+</body>
+</html>
