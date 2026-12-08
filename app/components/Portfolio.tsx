@@ -2,9 +2,10 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { casos, img } from "@/src/lib/content";
+import { casoImagens, img } from "@/src/lib/content";
+import type { Dict } from "@/src/i18n/dictionaries";
 
-export default function Portfolio() {
+export default function Portfolio({ t }: { t: Dict["portfolio"] }) {
   const [sel, setSel] = useState<number | null>(null);
   const dlg = useRef<HTMLDialogElement>(null);
 
@@ -15,32 +16,33 @@ export default function Portfolio() {
     if (sel === null && d.open) d.close();
   }, [sel]);
 
-  const c = sel !== null ? casos[sel] : null;
+  const c = sel !== null ? t.casos[sel] : null;
+  const imgs = sel !== null ? casoImagens[sel] : [];
 
   return (
     <section className="band" id="portfolio" style={{ paddingTop: 0 }}>
       <div className="wrap">
         <div className="center">
-          <p className="eb">Portfólio</p>
-          <h2>Experiência em projetos industriais</h2>
-          <p className="sub">Projetos de bombeamento, HVAC, estruturas e equipamentos que sustentam a engenharia da L2techs.</p>
+          <p className="eb">{t.eb}</p>
+          <h2>{t.titulo}</h2>
+          <p className="sub">{t.sub}</p>
         </div>
         <div className="cards">
-          {casos.map((k, i) => (
+          {t.casos.map((k, i) => (
             <button key={k.titulo} className="card" aria-haspopup="dialog" onClick={() => setSel(i)}>
               <span className="ph">
-                <Image src={img(k.imagens[0][0])} alt={k.imagens[0][1]} width={800} height={600} sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, 380px" />
+                <Image src={img(casoImagens[i][0])} alt={k.legendas[0]} width={800} height={600} sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, 380px" />
               </span>
               <span className="tag">{k.tag}</span>
               <span className="tx">
                 <h3>{k.titulo}</h3>
                 <p>{k.setor}</p>
-                <span className="more">Ver projeto →</span>
+                <span className="more">{t.verProjeto}</span>
               </span>
             </button>
           ))}
         </div>
-        <p className="note center">Projetos desenvolvidos pelo responsável técnico da L2techs. Imagens marcadas como ilustrativas não são fotos de obra.</p>
+        <p className="note center">{t.nota}</p>
       </div>
 
       <dialog ref={dlg} aria-labelledby="dlgT" onClose={() => setSel(null)} onClick={(e) => e.target === dlg.current && setSel(null)}>
@@ -48,7 +50,7 @@ export default function Portfolio() {
           <div className="dl">
             <div className="dl-h">
               <h2 id="dlgT">{c.titulo}</h2>
-              <button className="x" aria-label="Fechar" onClick={() => setSel(null)}>
+              <button className="x" aria-label={t.fechar} onClick={() => setSel(null)}>
                 ×
               </button>
             </div>
@@ -57,19 +59,19 @@ export default function Portfolio() {
               <span>{c.tag}</span>
             </div>
             <div className="gal">
-              {c.imagens.map(([n, cap]) => (
+              {imgs.map((n, j) => (
                 <figure key={n}>
-                  <Image src={img(n)} alt={cap} width={1400} height={1050} sizes="(max-width: 600px) 100vw, 440px" style={{ width: "100%", height: "auto" }} />
-                  <figcaption>{cap}</figcaption>
+                  <Image src={img(n)} alt={c.legendas[j]} width={1400} height={1050} sizes="(max-width: 600px) 100vw, 440px" style={{ width: "100%", height: "auto" }} />
+                  <figcaption>{c.legendas[j]}</figcaption>
                 </figure>
               ))}
             </div>
             <section>
-              <b>Escopo</b>
+              <b>{t.escopo}</b>
               <p>{c.escopo}</p>
             </section>
             <section>
-              <b>Ferramentas</b>
+              <b>{t.ferramentas}</b>
               <p>{c.ferramentas}</p>
             </section>
           </div>

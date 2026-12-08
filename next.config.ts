@@ -17,8 +17,8 @@ const nextConfig: NextConfig = {
   // Endereços do site antigo continuam funcionando.
   async redirects() {
     return [
-      { source: "/contact", destination: "/#contato", permanent: true },
-      { source: "/contact.html", destination: "/#contato", permanent: true },
+      { source: "/contact", destination: "/", permanent: true },
+      { source: "/contact.html", destination: "/", permanent: true },
       { source: "/index.html", destination: "/", permanent: true },
     ];
   },

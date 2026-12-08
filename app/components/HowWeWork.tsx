@@ -2,19 +2,20 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { img, passos } from "@/src/lib/content";
+import { img, passoImagens } from "@/src/lib/content";
+import type { Dict } from "@/src/i18n/dictionaries";
 
-export default function HowWeWork() {
+export default function HowWeWork({ t }: { t: Dict["como"] }) {
   const [ativo, setAtivo] = useState(0);
-  const p = passos[ativo];
+  const p = t.passos[ativo];
   return (
     <section className="band" style={{ paddingTop: 0 }}>
       <div className="wrap how">
         <div>
-          <p className="eb">Como trabalhamos</p>
-          <h2>Conceber, detalhar e verificar</h2>
+          <p className="eb">{t.eb}</p>
+          <h2>{t.titulo}</h2>
           <div className="steps">
-            {passos.map((s, i) => (
+            {t.passos.map((s, i) => (
               <button key={s.titulo} className={`step${i === ativo ? " on" : ""}`} onClick={() => setAtivo(i)} aria-expanded={i === ativo}>
                 <span className="h">
                   <span>{s.titulo}</span>
@@ -27,7 +28,7 @@ export default function HowWeWork() {
         </div>
         <div className="dpanel">
           <figure>
-            <Image src={img(p.img)} alt={p.legenda} width={1400} height={1050} sizes="(max-width: 960px) 100vw, 600px" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            <Image src={img(passoImagens[ativo])} alt={p.legenda} width={1400} height={1050} sizes="(max-width: 960px) 100vw, 600px" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
             <figcaption>{p.legenda}</figcaption>
           </figure>
         </div>

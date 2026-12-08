@@ -159,3 +159,10 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .err{color:#b42318}
 .lvc ul{list-style:disc}
+.langs{display:flex;border:1px solid var(--line)}
+.langs a{text-decoration:none;font-size:13px;font-weight:600;padding:8px 9px;color:var(--mut);min-width:36px;text-align:center}
+.langs a:hover{color:var(--ink)}
+.langs a.on{background:var(--ink);color:var(--bg)}
+@media(max-width:960px){.langs{margin-left:auto}}
+/* Quadriculado técnico de fundo (referência: modelo Gemini) */
+body{background-image:linear-gradient(to right,color-mix(in srgb,var(--ink) 4%,transparent) 1px,transparent 1px),linear-gradient(to bottom,color-mix(in srgb,var(--ink) 4%,transparent) 1px,transparent 1px);background-size:32px 32px;}
