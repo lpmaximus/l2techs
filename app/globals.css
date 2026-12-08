@@ -180,3 +180,5 @@ body{background-image:linear-gradient(to right,color-mix(in srgb,var(--ink) 4%,t
 .langs{margin-left:auto}
 }
 @media(max-width:600px){.nav .btn.d{display:none}}
+/* Capa do card ocupa exatamente a moldura 4:3, para object-fit/object-position funcionarem */
+.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
