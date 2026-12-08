@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { casoImagens, img } from "@/src/lib/content";
+import { capaPosicao, casoImagens, img } from "@/src/lib/content";
 import type { Dict } from "@/src/i18n/dictionaries";
 
 export default function Portfolio({ t }: { t: Dict["portfolio"] }) {
@@ -31,7 +31,7 @@ export default function Portfolio({ t }: { t: Dict["portfolio"] }) {
           {t.casos.map((k, i) => (
             <button key={k.titulo} className="card" aria-haspopup="dialog" onClick={() => setSel(i)}>
               <span className="ph">
-                <Image src={img(casoImagens[i][0])} alt={k.legendas[0]} width={800} height={600} sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, 380px" />
+                <Image src={img(casoImagens[i][0])} alt={k.legendas[0]} width={800} height={600} sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, 380px" style={{ objectPosition: capaPosicao[casoImagens[i][0]] ?? "center" }} />
               </span>
               <span className="tag">{k.tag}</span>
               <span className="tx">

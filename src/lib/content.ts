@@ -18,6 +18,11 @@ export const casoImagens: number[][] = [
   [20, 14], // Terminais e ferrovia
 ];
 
+/** Enquadramento da capa no card (CSS object-position), por número de imagem. Padrão: centro. */
+export const capaPosicao: Partial<Record<number, string>> = {
+  6: "center bottom", // torre de iluminação: mostrar a plataforma e o técnico
+};
+
 /** Imagens usadas na seção "Como trabalhamos", na ordem dos passos. */
 export const passoImagens = [12, 8, 4];
 
